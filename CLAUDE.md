@@ -36,3 +36,10 @@
   - --accent-soft: #E1E7E2
 - Keep central editable constants in `src/lib/site.ts` (brandName, domain, tagline, email, phone, linkedinUrl, aiAssistantUrl, bookingUrl, bookingProvider and navLinks).
 - No server API routes required at launch. Scheduling runs through Calendly or Cal.com.
+
+## Build & Auto-Deploy Workflow
+- Do NOT start a local dev server (`npm run dev`).
+- After completing any feature, fix, or update:
+  1. Run `npm run build` and fix any TypeScript or build errors.
+  2. Stage all changes (`git add .`), commit with a clear, concise message describing what changed (`git commit -m "..."`), and push directly to `main` (`git push origin main`) so Vercel deploys automatically.
+  3. Confirm once the push succeeds so I know the Vercel build has started.
