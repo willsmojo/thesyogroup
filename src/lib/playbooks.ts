@@ -10,7 +10,7 @@ export const PLAYBOOKS: Playbook[] = [
     slug: "ma-office-integration",
     title: "M&A Office Integration",
     summary:
-      "Bring an acquired office onto the core platform: Day 1 shared domain, then full tenant consolidation in 90 days.",
+      "Bring an acquired office onto the core platform: Day 1 shared domain, then full tenant consolidation in 90 days.",
   },
   {
     slug: "executive-it-takeover",

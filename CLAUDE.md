@@ -39,7 +39,13 @@
 
 ## Build & Auto-Deploy Workflow
 - Do NOT start a local dev server (`npm run dev`).
+- Test every page internally before pushing. Do this against the production build, not a dev server:
+  1. Run `npm run build`, then serve it with the `prod-preview` entry in `.claude/launch.json` (`npm run start` on port 3000) via `preview_start`. Never run it with `npm run dev`.
+  2. Open each page you changed in the built-in browser. Review the full page at desktop width and at mobile width (375px), including the mobile menu drawer when the header changes.
+  3. Check for text overflowing its container, awkward line breaks, horizontal scrolling, broken connectors or diagrams, clipped or hidden elements and any mismatch with the design system above. Fix what does not look right, rebuild, restart the preview and re-check.
+  4. Stop the preview server and reset the browser viewport to desktop when finished.
 - After completing any feature, fix, or update:
   1. Run `npm run build` and fix any TypeScript or build errors.
-  2. Stage all changes (`git add .`), commit with a clear, concise message describing what changed (`git commit -m "..."`), and push directly to `main` (`git push origin main`) so Vercel deploys automatically.
-  3. Confirm once the push succeeds so I know the Vercel build has started.
+  2. Test the pages internally as described above.
+  3. Stage all changes (`git add .`), commit with a clear, concise message describing what changed (`git commit -m "..."`), and push directly to `main` (`git push origin main`) so Vercel deploys automatically.
+  4. Confirm once the push succeeds so I know the Vercel build has started.

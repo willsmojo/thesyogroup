@@ -7,7 +7,15 @@ import { SITE } from "@/lib/site";
 const METRICS = [
   { value: "21+ yrs", label: "Enterprise IT leadership" },
   { value: "200 to 2,000+", label: "Employees scaled" },
-  { value: "4 mergers + 3-way split", label: "Executed" },
+  {
+    value: (
+      <>
+        4 mergers +{" "}
+        <span className="whitespace-nowrap">3-way split</span>
+      </>
+    ),
+    label: "Executed",
+  },
   { value: "15 global hubs", label: "Supported" },
   { value: "2,500+", label: "Endpoints migrated in ~2.5 months" },
 ];
@@ -17,7 +25,7 @@ const SPECIALTIES = [
     title: "M&A IT Integration & Carve-Outs",
     problem: "Deals close faster than systems can follow.",
     points: [
-      "Day 1 shared domain via Quest Power365",
+      "Day 1 shared domain via Quest Power365",
       "Full tenant consolidation in 90 days",
       "Repeatable due-diligence checklist",
     ],
@@ -79,13 +87,13 @@ export default function HomePage() {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               href="/playbooks"
-              className="inline-flex items-center rounded-sm bg-accent px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+              className="inline-flex w-full items-center justify-center sm:w-auto rounded-sm bg-accent px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
             >
               Review 90-Day Playbooks
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-sm border border-accent px-5 py-3 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+              className="inline-flex w-full items-center justify-center sm:w-auto rounded-sm border border-accent px-5 py-3 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
             >
               Book an Intro Call
             </Link>
@@ -98,7 +106,7 @@ export default function HomePage() {
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-line lg:grid-cols-5">
           {METRICS.map((metric, index) => (
             <div
-              key={metric.value}
+              key={metric.label}
               className={`flex flex-col-reverse justify-end bg-surface px-6 py-8 ${
                 index === METRICS.length - 1
                   ? "col-span-2 lg:col-span-1"

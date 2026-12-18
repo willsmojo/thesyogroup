@@ -4,7 +4,7 @@ import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   return (
-    <header className="site-header sticky top-0 z-50 hairline-b bg-bg/95 backdrop-blur print:hidden">
+    <header className="site-header sticky top-0 z-50 hairline-b bg-bg print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"

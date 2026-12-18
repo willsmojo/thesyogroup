@@ -10,10 +10,10 @@ const CORE = [
 ];
 
 const EXTENSIONS = [
-  { title: "Networking MSP", note: "Connectivity and network operations" },
-  { title: "24/7 Managed SOC", note: "Monitoring and incident response" },
-  { title: "Regional Dispatch", note: "On-site hands in each region" },
-  { title: "Hardware Partner", note: "Procurement, leasing and logistics" },
+  { title: "Networking MSP", note: "Network operations" },
+  { title: "24/7 Managed SOC", note: "Monitoring and response" },
+  { title: "Regional Dispatch", note: "On-site hands by region" },
+  { title: "Hardware Partner", note: "Procurement and leasing" },
 ];
 
 export default function OperatingModelDiagram() {
@@ -40,10 +40,10 @@ export default function OperatingModelDiagram() {
           strokeWidth="1"
           strokeDasharray="4 4"
         >
-          <path d="M145 100 V130 H330 V160" />
-          <path d="M655 100 V130 H470 V160" />
-          <path d="M145 340 V310 H330 V280" />
-          <path d="M655 340 V310 H470 V280" />
+          <path d="M140 100 V125 H320 V150" />
+          <path d="M660 100 V125 H480 V150" />
+          <path d="M140 340 V315 H320 V290" />
+          <path d="M660 340 V315 H480 V290" />
         </g>
 
         {/* Extensions */}
@@ -85,17 +85,17 @@ export default function OperatingModelDiagram() {
 
         {/* Core */}
         <rect
-          x="250"
-          y="160"
-          width="300"
-          height="120"
+          x="230"
+          y="150"
+          width="340"
+          height="140"
           fill="var(--accent-soft)"
           stroke="var(--accent)"
           strokeWidth="1.5"
         />
         <text
-          x="270"
-          y="184"
+          x="252"
+          y="178"
           className="fill-accent font-sans"
           fontSize="11"
           fontWeight="600"
@@ -106,8 +106,8 @@ export default function OperatingModelDiagram() {
         {CORE.map((item, index) => (
           <g key={item.title}>
             <text
-              x="270"
-              y={216 + index * 36}
+              x="252"
+              y={214 + index * 46}
               className="fill-ink font-serif"
               fontSize="17"
               fontWeight="500"
@@ -115,8 +115,8 @@ export default function OperatingModelDiagram() {
               {item.title}
             </text>
             <text
-              x="270"
-              y={216 + index * 36 + 16}
+              x="252"
+              y={214 + index * 46 + 18}
               className="fill-muted font-sans"
               fontSize="12"
             >

@@ -35,7 +35,7 @@ export const SERVICES: Service[] = [
     problem:
       "Deal timelines move faster than IT planning, so risk and cost surface after close.",
     solution:
-      "IT findings before signing, then a phased integration led from Day 1: shared domain, tenant consolidation and cutover.",
+      "IT findings before signing, then a phased integration led from Day 1: shared domain, tenant consolidation and cutover.",
     result:
       "One operating environment, a clean close and a checklist that carries over to the next deal.",
   },
