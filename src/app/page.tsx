@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import OperatingModelDiagram from "@/components/OperatingModelDiagram";
-import { getPlaybook } from "@/lib/playbooks";
+import { getPlaybook } from "@/data/playbooks";
 import { SITE } from "@/lib/site";
 
 const METRICS = [
@@ -194,7 +194,7 @@ export default function HomePage() {
                   className="hairline group flex h-full flex-col justify-between gap-6 bg-bg p-6 transition-colors hover:bg-surface md:flex-row md:items-center"
                 >
                   <div>
-                    <h3>{playbook.title}</h3>
+                    <h3>{playbook.shortTitle}</h3>
                     <p className="mt-2 text-muted">{playbook.summary}</p>
                   </div>
                   <span

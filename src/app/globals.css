@@ -112,10 +112,78 @@
   }
 }
 
-/* Print: hide site chrome */
+/* Print: US Letter, crisp white, high contrast */
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
 @media print {
   .site-header,
   .site-footer {
     display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  /* Keep tinted bands, bars and fills when printing */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Calm the parchment tones toward white for crisp output */
+  .playbook {
+    --bg: #fff;
+    --surface: #f5f1e8;
+    --muted: #3a342c;
+    --line: #b9ae9a;
+    --ink: #000;
+  }
+
+  .playbook h1 {
+    font-size: 22pt;
+  }
+
+  .playbook h2 {
+    font-size: 15pt;
+    break-after: avoid;
+  }
+
+  .playbook h3 {
+    font-size: 11.5pt;
+  }
+
+  .playbook p {
+    max-width: none;
+  }
+
+  .playbook a {
+    text-decoration: none;
+  }
+
+  /* Never split a card, row or table line across pages */
+  .phase-card,
+  .guardrail,
+  .timeline-row,
+  .playbook tr,
+  .playbook figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Short sections stay on one page; long ones (timeline) may split between rows */
+  .print-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
