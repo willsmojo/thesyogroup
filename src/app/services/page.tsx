@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
 import ServiceCard from "@/components/ServiceCard";
+import { pageMetadata } from "@/lib/metadata";
 import {
   PARTNER_DOMAINS,
   SERVICES,
   SUPPORTING_CAPABILITIES,
 } from "@/data/services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Fixed-scope and retainer engagements for M&A integration, identity automation and multi-entity IT operating models.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

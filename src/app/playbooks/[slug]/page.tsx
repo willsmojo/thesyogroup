@@ -8,6 +8,7 @@ import {
   TakeoverBody,
 } from "@/components/PlaybookSections";
 import { PLAYBOOKS, getPlaybook } from "@/data/playbooks";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -20,7 +21,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const playbook = getPlaybook(slug);
   return playbook
-    ? { title: playbook.title, description: playbook.summary }
+    ? pageMetadata({
+        title: playbook.title,
+        description: playbook.summary,
+        path: `/playbooks/${playbook.slug}`,
+      })
     : { title: "Playbook" };
 }
 

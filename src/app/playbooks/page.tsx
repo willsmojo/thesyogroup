@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
 import { PLAYBOOKS } from "@/data/playbooks";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Playbooks",
   description:
     "Open, printable 90-day playbooks for post-acquisition office integration and executive infrastructure takeover.",
-};
+  path: "/playbooks",
+});
 
 export default function PlaybooksPage() {
   return (

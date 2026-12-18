@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import OperatingModelDiagram from "@/components/OperatingModelDiagram";
@@ -65,6 +66,10 @@ const SPECIALTIES = [
 const TEASERS = ["ma-office-integration", "executive-it-takeover"]
   .map((slug) => getPlaybook(slug))
   .filter((playbook) => playbook !== undefined);
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (

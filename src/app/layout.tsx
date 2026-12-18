@@ -20,13 +20,26 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${SITE.domain}`),
+  metadataBase: new URL(SITE.siteUrl),
   title: {
     default: `${SITE.brandName} | ${SITE.tagline}`,
     template: `%s | ${SITE.brandName}`,
   },
   description:
     "Fractional, embedded technology leadership for professional-services firms and PE-backed or family-office holding companies.",
+  openGraph: {
+    type: "website",
+    siteName: SITE.brandName,
+    title: `${SITE.brandName} | ${SITE.tagline}`,
+    description:
+      "Fractional, embedded technology leadership for professional-services firms and PE-backed or family-office holding companies.",
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: `${SITE.brandName} | ${SITE.tagline}`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
