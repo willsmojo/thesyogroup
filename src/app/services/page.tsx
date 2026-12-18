@@ -1,58 +1,77 @@
 import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
+import ServiceCard from "@/components/ServiceCard";
+import {
+  PARTNER_DOMAINS,
+  SERVICES,
+  SUPPORTING_CAPABILITIES,
+} from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Core specialties and supporting offers from the Syo Group.",
+    "Fixed-scope and retainer engagements for M&A integration, identity automation and multi-entity IT operating models.",
 };
-
-const CORE = [
-  "M&A IT integration and separations",
-  "Identity and lifecycle automation (Okta, HRIS-driven JML)",
-  "Multi-entity Core + Extension operating model, MSP strategy and SaaS spend",
-  "Phased change management and adoption (ADKAR)",
-];
-
-const SUPPORTING = [
-  "90-day IT assessment",
-  "BCP/DR program",
-  "Audit readiness (SOX, SOC 2, Vanta and NIST CSF 2.0)",
-  "AI policy",
-  "Pilot and adoption add-on",
-];
 
 export default function ServicesPage() {
   return (
     <>
-      <PageIntro eyebrow="Services" title="Services">
-        <p>Placeholder: detailed service pages will follow.</p>
+      <PageIntro eyebrow="Services" title="Engagements built around a clear outcome.">
+        <p>
+          Each engagement starts with the business problem and ends with a
+          result you can verify. Most clients begin with the 90-day assessment.
+        </p>
       </PageIntro>
 
+      {/* Service cards */}
       <section>
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
-          <div>
-            <h2>Core specialties</h2>
-            <ul className="mt-6 space-y-3 text-muted">
-              {CORE.map((item) => (
-                <li key={item} className="hairline-b pb-3">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>Supporting offers</h2>
-            <ul className="mt-6 space-y-3 text-muted">
-              {SUPPORTING.map((item) => (
-                <li key={item} className="hairline-b pb-3">
-                  {item}
+        <div className="mx-auto max-w-6xl space-y-6 px-6 py-16 md:py-20">
+          {SERVICES.map((service) => (
+            <ServiceCard key={service.slug} service={service} />
+          ))}
+        </div>
+      </section>
+
+      {/* Supporting capabilities */}
+      <section className="hairline-y bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2>Supporting capabilities</h2>
+          <ul className="mt-8 grid gap-px bg-line hairline md:grid-cols-2">
+            {SUPPORTING_CAPABILITIES.map((item) => (
+              <li key={item.title} className="bg-surface p-6">
+                <h3>{item.title}</h3>
+                <p className="mt-2 text-muted">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Where I partner */}
+      <section>
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+          <div className="hairline p-8 md:p-10">
+            <h2>Where I partner</h2>
+            <p className="mt-4 max-w-2xl text-muted">
+              Some domains need a dedicated specialist. I scope them with you
+              and bring in trusted partners rather than deliver them directly.
+            </p>
+            <ul className="mt-8 grid gap-x-10 gap-y-3 md:grid-cols-2">
+              {PARTNER_DOMAINS.map((domain) => (
+                <li key={domain} className="hairline-b pb-3 text-ink">
+                  {domain}
                 </li>
               ))}
             </ul>
           </div>
         </div>
       </section>
+
+      <CtaBand
+        title="Not sure where to start?"
+        body="The 90-day assessment is the entry point. It shows what to fix first and what can wait."
+      />
     </>
   );
 }
